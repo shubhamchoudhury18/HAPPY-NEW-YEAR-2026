@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins", sans-serif;
+}
+
+body{
+  background:black;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* FIREWORKS */
+#fireworks-bg{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* ================= TEXT (ELEGANT UPGRADE) ================= */
+.msg{
+  font-size:clamp(42px,8vw,94px);
+  font-weight:600;
+  text-align:center;
+  width:100%;
+  position:absolute;
+  top:50%;
+  opacity:0;
+
+  letter-spacing:0.12em;
+
+  background:linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #ffe6f0 40%,
+    #fff1cc 70%,
+    #ffffff 100%
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+    0 0 10px rgba(255,230,240,0.25),
+    0 0 22px rgba(255,230,240,0.15);
+
+  animation: message 2.2s cubic-bezier(.22,.61,.36,1) 6.8s forwards;
+}
+
+@keyframes message{
+  from{
+    opacity:0;
+    transform:translateY(20px) scale(0.98);
+  }
+  to{
+    opacity:1;
+    transform:translateY(-20vh) scale(1);
+  }
+}
+
+/* ================= YEAR (UNCHANGED LOGIC) ================= */
+.year{
+  color:white;
+  font-size:clamp(72px,20vw,175px);
+  font-weight:700;
+  letter-spacing:-0.12em;
+  position:absolute;
+  top:58%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* FIXED SPACING */
+.first-year{
+  margin-right:0.15em;
+}
+
+/* OLD DIGIT */
+.old{
+  position:absolute;
+  top:0;
+  animation: old_animation 2s ease-in-out 4.7s forwards;
+}
+
+@keyframes old_animation{
+  to{ top:-400%; }
+}
+
+/* NEW DIGIT */
+.new{
+  position:absolute;
+  right:-4.5em;
+  animation: new_animation 3.5s ease-in-out 3s forwards;
+}
+
+@keyframes new_animation{
+  0%{ right:-4.5em; }
+  40%{ right:-1.4em; }
+  90%{ right:-1.4em; }
+  100%{
+    right:-0.6em;
+    color:yellow;
+  }
+}
+
+/* BALLOON */
+.balloon{
+  width:clamp(60px,12vw,100px);
+  height:clamp(72px,15vw,120px);
+  background:red;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  right:-6em;
+  margin-top:-2.2em;
+  animation: balloon_animation 3.5s ease-in-out 3s forwards;
+}
+
+.balloon::after{
+  content:'';
+  width:2px;
+  height:clamp(50px,10vw,100px);
+  background:white;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-100%;
+}
+
+.balloon::before{
+  content:'';
+  border-style:solid;
+  border-width:0 8px 16px 8px;
+  border-color:transparent #fd3553;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-8px;
+}
+
+@keyframes balloon_animation{
+  0%{ right:-6em; }
+  40%{ right:-1.6em; }
+  50%{
+    right:-0.9em;
+    top:50%;
+  }
+  100%{
+    right:-1em;
+    top:-260%;
+  }
+}
+
+/* COLOR CHANGE */
+.y1{ animation:y1 2s ease-in-out 5.7s forwards; }
+.y2{ animation:y2 2s ease-in-out 5.7s forwards; }
+.y3{ animation:y3 2s ease-in-out 5.7s forwards; }
+
+@keyframes y1{ to{ color:orange; } }
+@keyframes y2{ to{ color:#4cdde2; } }
+@keyframes y3{ to{ color:#ff94a6; } }
+
+/* MOBILE TUNING */
+@media (max-width:380px){
+  .msg{ letter-spacing:0.08em; }
+  .year{ letter-spacing:-0.14em; }
+}
+
+/* ================= MOBILE OPTIMIZATION (FINAL) ================= */
+@media (max-width: 480px){
+
+  /* Move content slightly up */
+  .year{
+    top: 62%;
+  }
+
+  .msg{
+    top: 46%;
+    letter-spacing: 0.06em;
+  }
+
+  /* Slightly smaller balloon so it doesn't dominate */
+  .balloon{
+    width: 56px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 360px){
+
+  /* Extra safety for very small phones */
+  .msg{
+    font-size: 38px;
+    letter-spacing: 0.04em;
+  }
+
+  .year{
+    font-size: 64px;
+    letter-spacing: -0.16em;
+  }
+}
